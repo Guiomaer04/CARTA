@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta 04 - 10/05/2026 ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+html, body{
+    width:100%;
+    min-height:100%;
+    overflow-y:auto;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+}
+
+/* SOBRE */
+.sobre{
+    width:280px;
+    height:180px;
+    background:#ff8fb1;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    margin-top:100px;
+    transition:0.3s;
+}
+
+.sobre:hover{
+    transform:scale(1.05);
+}
+
+/* ocultar */
+.oculto{
+    display:none;
+}
+
+/* CARTA */
+.carta{
+    width:90%;
+    max-width:420px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:40px;
+}
+
+.corazon{
+    font-size:40px;
+    margin-bottom:10px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    color:#d63384;
+    margin-bottom:10px;
+}
+
+#contador{
+    color:#d63384;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.mensaje{
+    color:#444;
+    line-height:1.7;
+    text-align:justify;
+    font-size:18px;
+    white-space: pre-wrap; /* Mantiene los saltos de línea */
+}
+
+/* BOTONES */
+button{
+    margin-top:18px;
+    padding:10px 16px;
+    border:none;
+    border-radius:20px;
+    background:#d63384;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* MENSAJES */
+#mensajeOculto,
+#respuestaFinal{
+    display:none;
+    margin-top:15px;
+    color:#d63384;
+    font-weight:bold;
+}
+
+/* Firma */
+.firma{
+    margin-top:25px;
+    color:#d63384;
+    font-weight:bold;
+}
+
+/* Música */
+.controles-musica{
+    position:fixed;
+    top:15px;
+    right:15px;
+    display:flex;
+    gap:8px;
+    z-index:100;
+}
+
+.controles-musica button{
+    padding:8px 12px;
+    font-size:13px;
+}
+
+/* CELULAR */
+@media(max-width:480px){
+
+    .carta{
+        width:95%;
+        padding:20px;
+    }
+
+    .mensaje{
+        font-size:16px;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .controles-musica{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="controles-musica">
+    <button onclick="reproducirMusica()">▶️ Play</button>
+    <button onclick="pausarMusica()">⏸️ Pause</button>
+</div>
+
+<div id="sobre" class="sobre" onclick="abrirCarta()">
+    ✉️ Ábreme
+</div>
+
+<div id="carta" class="carta oculto">
+
+    <div class="corazon">❤️</div>
+
+    <h1>Para Mi Amor</h1>
+
+    <div id="contador"></div>
+
+    <div class="mensaje" id="texto"></div>
+
+    <button onclick="mostrarMensaje()">
+        💌 Haz clic aquí
+    </button>
+
+    <div id="mensajeOculto">
+        Gracias por existir y hacerme el hombre más feliz del mundo.
+    </div>
+
+    <button onclick="mostrarRespuesta()">
+        ¿Sabes cuánto te amo?
+    </button>
+
+    <div id="respuestaFinal">
+        Más de lo que las palabras pueden explicar, lo que siento es una amor infinito. ❤️
+    </div>
+
+    <div class="firma">
+        Con mucho amor, Guiomar.
+    </div>
+
+</div>
+
+<script>
+
+/* abrir sobre */
+function abrirCarta(){
+    document.getElementById("sobre").style.display="none";
+    document.getElementById("carta").classList.remove("oculto");
+
+    reproducirMusica();
+    escribirTexto();
+}
+
+/* música */
+function reproducirMusica(){
+    document.getElementById("musica").play();
+}
+
+function pausarMusica(){
+    document.getElementById("musica").pause();
+}
+
+/* fecha */
+const fechaInicio = new Date("2025-10-25");
+
+function actualizarContador(){
+    const hoy = new Date();
+    const diferencia = hoy - fechaInicio;
+    const dias = Math.floor(diferencia/(1000*60*60*24));
+
+    document.getElementById("contador").innerHTML =
+    "Llevamos " + dias + " días juntos ❤️";
+}
+
+actualizarContador();
+
+/* texto automático */
+const mensaje = `¡Holaaa, mi amor! Hoy quise hacer una carta algo más especial, porque hoy también fue un día especial que quedará en mi mente por siempre.
+
+Quiero empezar por decirte que estoy muy feliz de que me hayas incluido en tu familia de alguna manera; aún no puedo creer que sea verdad que ya conozco a tu papá y a algunos de tus primos. Siento que estamos creciendo cada vez más como pareja.
+
+Ahora que me has presentado a tu papá, siento que sí confías realmente en mí y, de igual manera, sabré corresponder a esa confianza que me estás brindando, porque para mí es muy importante lo que has hecho por mí el día de hoy; es un gran paso para el futuro que queremos juntos.
+
+Por otro lado, también estoy feliz de haberte presentado a mi abuela y también, de la nada, a mi papá, lo cual también es un paso importante para nuestra relación, ya que ambos demostramos que confiamos el uno en el otro mutuamente.
+
+Espero que la música que elegí para la carta te guste, pues es como me haces sentir, porque a mí me vuelve loco tu forma de ser y todo de ti.
+
+Quiero que sigamos así de felices siempre porque es muy lindo todo lo que estamos pasando, y si lo estamos logrando es porque vamos muy bien, ¿no lo crees? Bueno, yo espero que sea así porque me siento muy feliz y espero que tú estés de la misma forma.
+
+¡TE AMO, PAMELA, MUCHOOOOOOOOO! ❤️❤️❤️❤️❤️❤️❤️`;
+
+let i = 0;
+
+function escribirTexto(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 35);
+    }
+}
+
+/* mensajes */
+function mostrarMensaje(){
+    document.getElementById("mensajeOculto").style.display="block";
+}
+
+function mostrarRespuesta(){
+    document.getElementById("respuestaFinal").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
